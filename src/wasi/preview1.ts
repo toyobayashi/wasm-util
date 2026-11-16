@@ -220,6 +220,13 @@ const encoder = /*#__PURE__*/ new TextEncoder()
 const decoder = /*#__PURE__*/ new TextDecoder()
 
 const INT64_MAX = (BigInt(1) << BigInt(63)) - BigInt(1)
+const NANOSECONDS_PER_SECOND = BigInt(1000000000)
+
+function nanosecondsToSeconds (nanoseconds: bigint): number {
+  const seconds = nanoseconds / NANOSECONDS_PER_SECOND
+  const remainder = nanoseconds % NANOSECONDS_PER_SECOND
+  return Number(seconds) + Number(remainder) / Number(NANOSECONDS_PER_SECOND)
+}
 
 function readStdin (): Uint8Array {
   const value = window.prompt()
@@ -469,11 +476,11 @@ export class WASI {
       const wasi = _wasi.get(this)!
       const fileDescriptor = wasi.fds.get(fd, WasiRights.FD_FILESTAT_SET_TIMES, BigInt(0))
       if ((flags & WasiFstFlag.SET_ATIM_NOW) === WasiFstFlag.SET_ATIM_NOW) {
-        atim = BigInt(Date.now() * 1000000)
+        atim = BigInt(Date.now()) * BigInt(1000000)
       }
 
       if ((flags & WasiFstFlag.SET_MTIM_NOW) === WasiFstFlag.SET_MTIM_NOW) {
-        mtim = BigInt(Date.now() * 1000000)
+        mtim = BigInt(Date.now()) * BigInt(1000000)
       }
       return { fileDescriptor, atim, mtim }
     }
@@ -489,7 +496,7 @@ export class WASI {
           mtim: mtimRes
         } = fdFilestatGetTimes.call(this, fd, atim, mtim, flags)
         const fs = getFs(this) as IFs
-        fs.futimesSync(fileDescriptor.fd as number, Number(atimRes), Number(mtimRes))
+        fs.futimesSync(fileDescriptor.fd as number, nanosecondsToSeconds(atimRes), nanosecondsToSeconds(mtimRes))
         return WasiErrno.ESUCCESS
       },
       async function fd_filestat_set_times (fd: fd, atim: bigint, mtim: bigint, flags: WasiFstFlag): Promise<WasiErrno> {
@@ -502,7 +509,7 @@ export class WASI {
           mtim: mtimRes
         } = fdFilestatGetTimes.call(this, fd, atim, mtim, flags)
         const h = fileDescriptor.fd as FileHandle
-        await h.utimes(Number(atimRes), Number(mtimRes))
+        await h.utimes(nanosecondsToSeconds(atimRes), nanosecondsToSeconds(mtimRes))
         return WasiErrno.ESUCCESS
       },
       ['i32', 'i64', 'i64', 'i32'], ['i32']
@@ -1084,13 +1091,13 @@ export class WASI {
         const fs = getFs(this) as IFs
         const resolvedPath = resolvePathSync(fs, fileDescriptor, decoder.decode(unsharedSlice(HEAPU8, path, path + path_len)), flags)
         if ((fst_flags & WasiFstFlag.SET_ATIM_NOW) === WasiFstFlag.SET_ATIM_NOW) {
-          atim = BigInt(Date.now() * 1000000)
+          atim = BigInt(Date.now()) * BigInt(1000000)
         }
 
         if ((fst_flags & WasiFstFlag.SET_MTIM_NOW) === WasiFstFlag.SET_MTIM_NOW) {
-          mtim = BigInt(Date.now() * 1000000)
+          mtim = BigInt(Date.now()) * BigInt(1000000)
         }
-        fs.utimesSync(resolvedPath, Number(atim), Number(mtim))
+        fs.utimesSync(resolvedPath, nanosecondsToSeconds(atim), nanosecondsToSeconds(mtim))
         return WasiErrno.ESUCCESS
       },
       async function path_filestat_set_times (fd: fd, flags: number, path: Pointer<u8>, path_len: size, atim: bigint, mtim: bigint, fst_flags: WasiFstFlag): Promise<WasiErrno> {
@@ -1109,13 +1116,13 @@ export class WASI {
         const fs = getFs(this) as { promises: IFsPromises }
         const resolvedPath = await resolvePathAsync(fs, fileDescriptor, decoder.decode(unsharedSlice(HEAPU8, path, path + path_len)), flags)
         if ((fst_flags & WasiFstFlag.SET_ATIM_NOW) === WasiFstFlag.SET_ATIM_NOW) {
-          atim = BigInt(Date.now() * 1000000)
+          atim = BigInt(Date.now()) * BigInt(1000000)
         }
 
         if ((fst_flags & WasiFstFlag.SET_MTIM_NOW) === WasiFstFlag.SET_MTIM_NOW) {
-          mtim = BigInt(Date.now() * 1000000)
+          mtim = BigInt(Date.now()) * BigInt(1000000)
         }
-        await fs.promises.utimes(resolvedPath, Number(atim), Number(mtim))
+        await fs.promises.utimes(resolvedPath, nanosecondsToSeconds(atim), nanosecondsToSeconds(mtim))
         return WasiErrno.ESUCCESS
       },
       ['i32', 'i32', 'i32', 'i32', 'i64', 'i64', 'i32'], ['i32']

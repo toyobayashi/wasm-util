@@ -44,16 +44,30 @@ export class FileDescriptor {
   ) {}
 
   seek (offset: bigint, whence: WasiWhence): bigint {
+    let seekOffset: bigint
+    try {
+      seekOffset = BigInt(offset)
+    } catch (_) {
+      throw new WasiError('Invalid seek offset', WasiErrno.EINVAL)
+    }
+
+    let position: bigint
     if (whence === WasiWhence.SET) {
-      this.pos = BigInt(offset)
+      position = seekOffset
     } else if (whence === WasiWhence.CUR) {
-      this.pos += BigInt(offset)
+      position = BigInt(this.pos) + seekOffset
     } else if (whence === WasiWhence.END) {
-      this.pos = BigInt(this.size) - BigInt(offset)
+      position = BigInt(this.size) + seekOffset
     } else {
       throw new WasiError('Unknown whence', WasiErrno.EIO)
     }
-    return this.pos
+
+    if (position < BigInt(0)) {
+      throw new WasiError('Invalid seek offset', WasiErrno.EINVAL)
+    }
+
+    this.pos = position
+    return position
   }
 }
 
