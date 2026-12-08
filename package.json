@@ -1,6 +1,6 @@
 {
   "name": "@tybys/wasm-util",
-  "version": "0.10.5",
+  "version": "0.11.0",
   "description": "WASI polyfill for browser and some wasm util",
   "type": "module",
   "module": "./dist/wasm-util.js",
