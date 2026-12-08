@@ -12,7 +12,7 @@ describe('jspi', function () {
           return new Promise((resolve) => {
             setTimeout(resolve, ms)
           })
-        }, ['i32'], [])
+        })
       },
       ...wasi.getImportObject()
     }

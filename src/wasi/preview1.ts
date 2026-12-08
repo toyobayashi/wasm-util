@@ -365,14 +365,14 @@ export class WASI {
       name: string,
       syncVersion: (this: WASI, ...args: any[]) => WasiErrno,
       asyncVersion?: (this: WASI, ...args: any[]) => PromiseLike<WasiErrno>,
-      parameterType?: WebAssembly.ValueType[],
-      returnType?: WebAssembly.ValueType[]
+      _parameterType?: WebAssembly.ValueType[],
+      _returnType?: WebAssembly.ValueType[]
     ): void {
       if (asyncFs) {
         if (asyncify) {
           _this[name] = asyncify.wrapImportFunction(syscallWrap(_this, name, asyncVersion!))
         } else {
-          _this[name] = wrapAsyncImport(syscallWrap(_this, name, asyncVersion!), parameterType!, returnType!)
+          _this[name] = wrapAsyncImport(syscallWrap(_this, name, asyncVersion!))
         }
       } else {
         _this[name] = syscallWrap(_this, name, syncVersion)
