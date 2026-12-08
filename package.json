@@ -16,8 +16,8 @@
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json && api-extractor run --local",
-    "test": "npm run test:node && npm run test:browser",
-    "test:node": "vitest run --project node",
+    "test": "npm run test:wasm:build && vitest run",
+    "test:node": "npm run test:wasm:build && vitest run --project node",
     "test:browser": "npm run test:wasm:build && vitest run --project browser",
     "test:wasm:build": "bash test/build.sh",
     "prepack": "npm run build"

@@ -1,4 +1,4 @@
-import { describe, it, memfs, wasmUtil } from '../test-utils'
+import { describe, it, memfs, loadWasm, supportsJSPI, wasmUtil } from '../test-utils'
 
 describe('directory', function () {
   it('directory', async function () {
@@ -12,7 +12,7 @@ describe('directory', function () {
       },
       fs: memfs.createFsFromVolume(vol)
     })
-    const { instance } = await wasmUtil.load('/test/directory/directory.wasm', wasi.getImportObject())
+    const { instance } = await loadWasm('/test/directory/directory.wasm', wasi.getImportObject())
 
     wasi.start(instance)
   })
@@ -30,7 +30,7 @@ describe('directory', function () {
       fs: memfs.createFsFromVolume(vol),
       asyncify: asyncify
     })
-    const { instance } = await wasmUtil.load('/test/directory/directory_asyncify.wasm', wasi.getImportObject())
+    const { instance } = await loadWasm('/test/directory/directory_asyncify.wasm', wasi.getImportObject())
     const wrappedInstance = asyncify.init(instance.exports.memory, instance, {
       wrapExports: ['_start']
     })
@@ -38,7 +38,7 @@ describe('directory', function () {
     await wasi.start(wrappedInstance)
   })
 
-  it('directory jspi', async function () {
+  it.skipIf(!supportsJSPI)('directory jspi', async function () {
     const vol = memfs.Volume.fromJSON({
       '/fopen-directory-parent-directory.dir': null
     })
@@ -49,7 +49,7 @@ describe('directory', function () {
       },
       fs: memfs.createFsFromVolume(vol)
     })
-    const { instance } = await wasmUtil.load('/test/directory/directory_jspi.wasm', wasi.getImportObject())
+    const { instance } = await loadWasm('/test/directory/directory_jspi.wasm', wasi.getImportObject())
     const wrappedInstance = { exports: wasmUtil.wrapExports(instance.exports, ['_start']) }
 
     await wasi.start(wrappedInstance)

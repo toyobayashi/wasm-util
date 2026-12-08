@@ -1,4 +1,4 @@
-import { describe, it, memfs, wasmUtil } from '../test-utils'
+import { describe, it, memfs, loadWasm, wasmUtil } from '../test-utils'
 
 describe('issue11', function () {
   function createFs () {
@@ -20,7 +20,7 @@ describe('issue11', function () {
 
   it('fd_seek and filestat_set_times', async function () {
     const wasi = createWasi()
-    const { instance } = await wasmUtil.load('/test/issue11/issue11.wasm', wasi.getImportObject())
+    const { instance } = await loadWasm('/test/issue11/issue11.wasm', wasi.getImportObject())
     wasi.start(instance)
   })
 })

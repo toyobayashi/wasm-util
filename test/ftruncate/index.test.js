@@ -1,4 +1,4 @@
-import { describe, it, memfs, wasmUtil } from '../test-utils'
+import { describe, it, memfs, loadWasm, supportsJSPI, wasmUtil } from '../test-utils'
 
 describe('ftruncate', function () {
   it('ftruncate', async function () {
@@ -12,7 +12,7 @@ describe('ftruncate', function () {
       },
       fs: memfs.createFsFromVolume(vol)
     })
-    const { instance } = await wasmUtil.load('/test/ftruncate/ftruncate.wasm', wasi.getImportObject())
+    const { instance } = await loadWasm('/test/ftruncate/ftruncate.wasm', wasi.getImportObject())
 
     wasi.start(instance)
   })
@@ -30,13 +30,13 @@ describe('ftruncate', function () {
       fs: memfs.createFsFromVolume(vol),
       asyncify: asyncify
     })
-    const { instance } = await wasmUtil.load('/test/ftruncate/ftruncate_asyncify.wasm', wasi.getImportObject())
+    const { instance } = await loadWasm('/test/ftruncate/ftruncate_asyncify.wasm', wasi.getImportObject())
     const wrappedInstance = asyncify.init(instance.exports.memory, instance, {})
 
     await wasi.start(wrappedInstance)
   })
 
-  it('ftruncate jspi', async function () {
+  it.skipIf(!supportsJSPI)('ftruncate jspi', async function () {
     const vol = memfs.Volume.fromJSON({
       '/ftruncate.dir': null
     })
@@ -47,7 +47,7 @@ describe('ftruncate', function () {
       },
       fs: memfs.createFsFromVolume(vol)
     })
-    const { instance } = await wasmUtil.load('/test/ftruncate/ftruncate_jspi.wasm', wasi.getImportObject())
+    const { instance } = await loadWasm('/test/ftruncate/ftruncate_jspi.wasm', wasi.getImportObject())
     const wrappedInstance = Object.create(WebAssembly.Instance.prototype)
     Object.defineProperty(wrappedInstance, 'exports', { value: wasmUtil.wrapExports(instance.exports, ['_start']) })
 

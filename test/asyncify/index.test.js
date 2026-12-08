@@ -1,4 +1,4 @@
-import { describe, expect, it, wasmUtil } from '../test-utils'
+import { describe, expect, it, readWasm, wasmUtil } from '../test-utils'
 
 describe('asyncify', function () {
   it('sleep 200ms', async function () {
@@ -18,7 +18,7 @@ describe('asyncify', function () {
       },
       ...wasi.getImportObject()
     }
-    const bytes = await (await fetch('/test/asyncify/asyncify.wasm')).arrayBuffer()
+    const bytes = await readWasm('/test/asyncify/asyncify.wasm')
     const { instance } = await WebAssembly.instantiate(bytes, imports)
     const asyncifedInstance = asyncify.init(instance.exports.memory, instance, {
       wrapExports: ['_start']

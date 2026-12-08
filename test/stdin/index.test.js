@@ -1,18 +1,22 @@
-import { describe, expect, it, wasmUtil } from '../test-utils'
+import { describe, expect, it, loadWasm, wasmUtil } from '../test-utils'
 
 describe('stdin', function () {
   it('stdin', async function () {
-    const prompt = window.prompt
-    window.prompt = () => 'Hello, stdin!'
+    const hasWindow = typeof window !== 'undefined'
+    const promptTarget = hasWindow ? window : { prompt: () => 'Hello, stdin!' }
+    const prompt = promptTarget.prompt
+    promptTarget.prompt = () => 'Hello, stdin!'
+    if (!hasWindow) globalThis.window = promptTarget
     try {
       const wasi = new wasmUtil.WASI({
         returnOnExit: true
       })
-      const { instance } = await wasmUtil.load('/test/stdin/stdin.wasm', wasi.getImportObject())
+      const { instance } = await loadWasm('/test/stdin/stdin.wasm', wasi.getImportObject())
 
       expect(wasi.start(instance)).toBe(0)
     } finally {
-      window.prompt = prompt
+      promptTarget.prompt = prompt
+      if (!hasWindow) delete globalThis.window
     }
   })
 })

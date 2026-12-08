@@ -1,4 +1,4 @@
-import { describe, expect, it, wasmUtil } from '../test-utils'
+import { describe, expect, it, loadWasm, wasmUtil } from '../test-utils'
 
 describe('memory', function () {
   it('import memory', async function () {
@@ -13,7 +13,7 @@ describe('memory', function () {
     expect(memory).toBeInstanceOf(WebAssembly.Memory)
     const { HEAP32, view } = memory
 
-    const { instance } = await wasmUtil.load('/test/memory/memory_import.wasm', {
+    const { instance } = await loadWasm('/test/memory/memory_import.wasm', {
       env: {
         memory,
         js_log (ptr, size) {
@@ -50,7 +50,7 @@ describe('memory', function () {
       returnOnExit: true
     })
 
-    const { instance } = await wasmUtil.load('/test/memory/memory_export.wasm', {
+    const { instance } = await loadWasm('/test/memory/memory_export.wasm', {
       env: {
         js_log (ptr, size) {
           ptr = Number(ptr)

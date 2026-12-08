@@ -12,7 +12,7 @@ npm run build
 npm test
 ```
 
-Vitest runs the Node regression tests and the original WASI browser integration suites in Chromium. `npm test` builds the C fixtures and runs both projects; `npm run test:node` runs only the Node project. Browser tests need WASI SDK 27, CMake, Ninja, Binaryen, and Chromium. Install Chromium with `npx playwright install chromium` before running locally.
+Vitest runs the Node regression tests and the original WASI integration suites in Node and Chromium. `npm test` builds the C fixtures and runs both projects; `npm run test:node` builds the fixtures and runs only the Node project. Tests need WASI SDK 27, CMake, Ninja, and Binaryen; browser tests also need Chromium. Install Chromium with `npx playwright install chromium` before running locally.
 
 ## Features
 
