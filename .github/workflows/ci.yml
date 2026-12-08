@@ -15,7 +15,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
       - uses: bytecodealliance/setup-wasi-sdk-action@v1
         with:
           version: '27'
