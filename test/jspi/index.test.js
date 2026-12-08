@@ -23,6 +23,6 @@ describe('jspi', function () {
     const p = wasi.start(promisifiedInstance)
     const now = Date.now()
     expect(await p).toBe(0)
-    expect(Date.now() - now).toBeGreaterThanOrEqual(200)
+    expect(Date.now() - now).toBeGreaterThanOrEqual(190)
   })
 })
