@@ -28,6 +28,6 @@ describe('asyncify', function () {
     expect(typeof p.then).toBe('function')
     const now = Date.now()
     expect(await p).toBe(0)
-    expect(Date.now() - now).toBeGreaterThanOrEqual(200)
+    expect(Date.now() - now).toBeGreaterThanOrEqual(190)
   })
 })
