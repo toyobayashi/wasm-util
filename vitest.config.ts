@@ -1,5 +1,6 @@
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
+import { nodePolyfills } from 'vite-plugin-node-polyfills'
 
 const commonTest = [
   'test/abort/index.test.js',
@@ -34,6 +35,16 @@ export default defineConfig({
         }
       },
       {
+        plugins: [
+          nodePolyfills({
+            include: ['buffer'],
+            globals: {
+              Buffer: true,
+              global: false,
+              process: false
+            }
+          })
+        ],
         test: {
           name: 'browser',
           include: [
