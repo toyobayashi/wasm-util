@@ -13,7 +13,6 @@ import {
 import type { IFs, IFsPromises } from './fs'
 import type { Asyncify } from '../asyncify'
 
-// eslint-disable-next-line spaced-comment
 const kEmptyObject = /*#__PURE__*/ Object.freeze(/*#__PURE__*/ Object.create(null))
 const kExitCode = Symbol('kExitCode')
 const kSetMemory = Symbol('kSetMemory')
@@ -305,7 +304,6 @@ export class WASI {
 
 function wasiReturnOnProcExit (this: WASI, rval: exitcode): exitcode {
   this[kExitCode] = rval
-  // eslint-disable-next-line @typescript-eslint/no-throw-literal
   throw kExitCode
 }
 

@@ -1,4 +1,3 @@
-/* eslint-disable spaced-comment */
 import { _WebAssembly } from './webassembly'
 
 /** @public */
@@ -6,7 +5,6 @@ export const WebAssemblyMemory = /*#__PURE__*/ (function () { return _WebAssembl
 
 /** @public */
 export class Memory extends WebAssemblyMemory {
-  // eslint-disable-next-line @typescript-eslint/no-useless-constructor
   constructor (descriptor: WebAssembly.MemoryDescriptor) {
     super(descriptor)
   }

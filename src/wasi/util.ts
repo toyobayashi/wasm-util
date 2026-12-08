@@ -1,4 +1,3 @@
-/* eslint-disable spaced-comment */
 export function validateObject (value: unknown, name: string): void {
   if (value === null || typeof value !== 'object') {
     throw new TypeError(`${name} must be an object. Received ${value === null ? 'null' : typeof value}`)

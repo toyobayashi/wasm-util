@@ -1,5 +1,5 @@
 {
   "imports": {
-    "@tybys/wasm-util": "../lib/mjs/index.mjs"
+    "@tybys/wasm-util": "../dist/wasm-util.js"
   }
 }

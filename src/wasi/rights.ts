@@ -1,4 +1,3 @@
-/* eslint-disable spaced-comment */
 import { WasiError } from './error'
 import { WasiErrno, WasiRights, WasiFileType } from './types'
 

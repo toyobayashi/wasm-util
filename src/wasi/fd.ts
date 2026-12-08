@@ -332,7 +332,6 @@ export class SyncTable extends FileDescriptorTable {
 }
 
 export class AsyncTable extends FileDescriptorTable {
-  // eslint-disable-next-line @typescript-eslint/no-useless-constructor
   constructor (options: AsyncTableOptions) {
     super(options)
   }

@@ -1,4 +1,4 @@
-/// <reference path="../../dist/wasm-util.d.ts" />
+import { describe, it, loadWasm, wasmUtil } from '../test-utils'
 
 describe('getenv', function () {
   it('getenv', async function () {
@@ -8,7 +8,7 @@ describe('getenv', function () {
         PRESENT: '1'
       }
     })
-    const { instance } = await wasmUtil.load('/test/getenv/getenv.wasm', wasi.getImportObject())
+    const { instance } = await loadWasm('/test/getenv/getenv.wasm', wasi.getImportObject())
 
     wasi.start(instance)
   })

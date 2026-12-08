@@ -1,12 +1,10 @@
-/// <reference path="../../dist/wasm-util.d.ts" />
+import { describe, it, wasmUtil } from '../test-utils'
 
 describe('thread', function () {
   it('thread', async function main() {
-    this.timeout = Infinity
-
     let nextTid = 1
     const spawnThread = function (startArg, threadId) {
-      const worker = new Worker('/test/thread/worker.js')
+      const worker = new Worker('/test/thread/worker.js', { type: 'module' })
       // wasmUtil.WASI.addWorkerListener(worker)
 
       worker.onmessage = function (e) {

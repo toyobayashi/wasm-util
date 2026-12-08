@@ -1,6 +1,4 @@
 node_modules
-.eslint*
-api-extractor.json
 tsconfig*
 /src
 /scripts
@@ -10,6 +8,3 @@ tsconfig*
 /coverage
 /test
 *.map
-tsgo.config.js
-jest.config*
-/lib/esm-bundler
