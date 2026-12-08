@@ -1,4 +1,4 @@
-/// <reference path="../../dist/wasm-util.d.ts" />
+import { describe, expect, it, wasmUtil } from '../test-utils'
 
 describe('memory', function () {
   it('import memory', async function () {
@@ -9,21 +9,20 @@ describe('memory', function () {
     const memory = new WebAssembly.Memory({ initial: 256 })
 
     wasmUtil.extendMemory(memory)
-    console.log(memory instanceof wasmUtil.Memory)
-    console.log(memory instanceof WebAssembly.Memory)
+    expect(memory).toBeInstanceOf(wasmUtil.Memory)
+    expect(memory).toBeInstanceOf(WebAssembly.Memory)
     const { HEAP32, view } = memory
 
     const { instance } = await wasmUtil.load('/test/memory/memory_import.wasm', {
       env: {
         memory,
         js_log (ptr, size) {
-          console.log(ptr, size)
           ptr = Number(ptr)
           size = Number(size)
-          assert(ptr !== 0)
-          assert(size === 4)
-          assert(HEAP32[ptr >> 2] === 233)
-          assert(view.getInt32(ptr, true) === 233)
+          expect(ptr).not.toBe(0)
+          expect(size).toBe(4)
+          expect(HEAP32[ptr >> 2]).toBe(233)
+          expect(view.getInt32(ptr, true)).toBe(233)
         }
       },
       ...wasi.getImportObject()
@@ -54,13 +53,12 @@ describe('memory', function () {
     const { instance } = await wasmUtil.load('/test/memory/memory_export.wasm', {
       env: {
         js_log (ptr, size) {
-          console.log(ptr, size)
           ptr = Number(ptr)
           size = Number(size)
-          assert(ptr !== 0)
-          assert(size === 4)
-          assert(HEAP32[ptr >> 2] === 233)
-          assert(view.getInt32(ptr, true) === 233)
+          expect(ptr).not.toBe(0)
+          expect(size).toBe(4)
+          expect(HEAP32[ptr >> 2]).toBe(233)
+          expect(view.getInt32(ptr, true)).toBe(233)
         }
       },
       ...wasi.getImportObject()
@@ -69,8 +67,8 @@ describe('memory', function () {
     const memory = instance.exports.memory
 
     wasmUtil.extendMemory(memory)
-    console.log(memory instanceof wasmUtil.Memory)
-    console.log(memory instanceof WebAssembly.Memory)
+    expect(memory).toBeInstanceOf(wasmUtil.Memory)
+    expect(memory).toBeInstanceOf(WebAssembly.Memory)
     const { HEAP32, view } = memory
 
     wasi.start(instance)

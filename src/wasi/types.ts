@@ -1,4 +1,3 @@
-/* eslint-disable spaced-comment */
 export const enum WasiErrno {
   ESUCCESS = 0,
   E2BIG = 1,

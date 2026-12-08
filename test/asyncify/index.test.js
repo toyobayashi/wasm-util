@@ -1,4 +1,4 @@
-/// <reference path="../../dist/wasm-util.d.ts" />
+import { describe, expect, it, wasmUtil } from '../test-utils'
 
 describe('asyncify', function () {
   it('sleep 200ms', async function () {
@@ -25,9 +25,9 @@ describe('asyncify', function () {
     })
 
     const p = wasi.start(asyncifedInstance)
-    assert(typeof p.then === 'function')
+    expect(typeof p.then).toBe('function')
     const now = Date.now()
-    assert(0 === await p)
-    assert(Date.now() - now >= 200)
+    expect(await p).toBe(0)
+    expect(Date.now() - now).toBeGreaterThanOrEqual(200)
   })
 })

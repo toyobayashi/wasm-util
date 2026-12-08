@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import { load } from '@tybys/wasm-util'
 import { Volume, createFsFromVolume } from 'memfs-browser'
 

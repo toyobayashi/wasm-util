@@ -31,7 +31,7 @@ export function load (
   let source: Promise<WebAssembly.WebAssemblyInstantiatedSource>
 
   if (wasmInput instanceof ArrayBuffer || ArrayBuffer.isView(wasmInput)) {
-    return _WebAssembly.instantiate(wasmInput, imports)
+    return _WebAssembly.instantiate(wasmInput as BufferSource, imports)
   }
 
   if (wasmInput instanceof _WebAssembly.Module) {
@@ -89,7 +89,7 @@ export function loadSync (
   let module: WebAssembly.Module
 
   if ((wasmInput instanceof ArrayBuffer) || ArrayBuffer.isView(wasmInput)) {
-    module = new _WebAssembly.Module(wasmInput)
+    module = new _WebAssembly.Module(wasmInput as BufferSource)
   } else if (wasmInput instanceof WebAssembly.Module) {
     module = wasmInput
   } else {

@@ -1,41 +1,7 @@
-var ENVIRONMENT_IS_NODE = typeof process === 'object' && process !== null && typeof process.versions === 'object' && process.versions !== null && typeof process.versions.node === 'string'
-if (ENVIRONMENT_IS_NODE) {
-  const nodeWorkerThreads = require('worker_threads')
+import { WASI } from '../../src/index.ts'
 
-  const parentPort = nodeWorkerThreads.parentPort
-
-  parentPort.on('message', (data) => {
-    onmessage({ data })
-  })
-
-  const fs = require('fs')
-
-  Object.assign(global, {
-    self: global,
-    require,
-    // Module,
-    location: {
-      href: __filename
-    },
-    Worker: nodeWorkerThreads.Worker,
-    importScripts: function (f) {
-      // eslint-disable-next-line no-eval
-      (0, eval)(fs.readFileSync(f, 'utf8') + '//# sourceURL=' + f)
-    },
-    postMessage: function (msg) {
-      parentPort.postMessage(msg)
-    },
-    performance: global.performance || {
-      now: function () {
-        return Date.now()
-      }
-    }
-  })
-}
-
-/// <reference path="../../dist/wasm-util.d.ts" />
-
-importScripts('../../dist/wasm-util.js')
+const wasmUtil = { WASI }
+globalThis.wasmUtil = wasmUtil
 
 async function instantiate (wasmMemory, request, tid, arg) {
   const wasi = new wasmUtil.WASI({ returnOnExit: true })

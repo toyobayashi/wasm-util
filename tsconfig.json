@@ -1,21 +1,17 @@
 {
   "compilerOptions": {
-    "outDir": "./lib/cjs",
     "allowJs": true,
-    "target": "ES2020",
-    "module": "CommonJS",
+    "target": "ES2019",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
     "noImplicitReturns": true,
-    "moduleResolution": "node",
     "resolveJsonModule": true,
     "experimentalDecorators": true,
-    "importsNotUsedAsValues": "error",
-    "importHelpers": true,
-    "noEmitHelpers": true,
     "types": ["node"]
   },
   "include": [

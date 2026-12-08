@@ -225,9 +225,7 @@ async function resolvePathAsync (fs: { promises: IFsPromises }, fileDescriptor: 
   return resolvedPath
 }
 
-// eslint-disable-next-line spaced-comment
 const encoder = /*#__PURE__*/ new TextEncoder()
-// eslint-disable-next-line spaced-comment
 const decoder = /*#__PURE__*/ new TextDecoder()
 
 const INT64_MAX = (BigInt(1) << BigInt(63)) - BigInt(1)
@@ -347,7 +345,6 @@ export class WASI {
     })
     if (fs) _fs.set(this, fs)
 
-    // eslint-disable-next-line @typescript-eslint/no-this-alias
     const _this: any = this
 
     function defineImport (
@@ -1991,9 +1988,9 @@ export class WASI {
       const stride = 65536
 
       for (pos = 0; pos + stride < buf_len; pos += stride) {
-        crypto.getRandomValues(HEAPU8.subarray(buf + pos, buf + pos + stride))
+        crypto.getRandomValues(HEAPU8.subarray(buf + pos, buf + pos + stride) as Uint8Array<ArrayBuffer>)
       }
-      crypto.getRandomValues(HEAPU8.subarray(buf + pos, buf + buf_len))
+      crypto.getRandomValues(HEAPU8.subarray(buf + pos, buf + buf_len) as Uint8Array<ArrayBuffer>)
 
       return WasiErrno.ESUCCESS
     })

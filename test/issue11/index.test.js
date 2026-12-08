@@ -1,5 +1,4 @@
-/// <reference path="../../dist/wasm-util.d.ts" />
-/// <reference path="../../node_modules/memfs-browser/index.d.ts" />
+import { describe, it, memfs, wasmUtil } from '../test-utils'
 
 describe('issue11', function () {
   function createFs () {

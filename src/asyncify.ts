@@ -149,10 +149,8 @@ export class Asyncify {
   }
 
   public wrapImportFunction<T extends Function> (f: T): T {
-    // eslint-disable-next-line @typescript-eslint/no-this-alias
     const _this = this
     return (function (this: any) {
-      // eslint-disable-next-line no-unreachable-loop
       while (_this.exports!.asyncify_get_state() === AsyncifyState.REWINDING) {
         _this.exports!.asyncify_stop_rewind()
         return _this.value
@@ -184,7 +182,6 @@ export class Asyncify {
   }
 
   public wrapExportFunction<T extends Function> (f: T): AsyncifyExportFunction<T> {
-    // eslint-disable-next-line @typescript-eslint/no-this-alias
     const _this = this
     return (async function (this: any) {
       _this.assertState()

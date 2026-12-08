@@ -1,4 +1,4 @@
-/// <reference path="../../dist/wasm-util.d.ts" />
+import { describe, it, wasmUtil } from '../test-utils'
 
 describe('getentropy', function () {
   it('getentropy', async function () {

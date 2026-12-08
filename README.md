@@ -4,6 +4,16 @@ WebAssembly related utils for browser environment
 
 **The output code is ES2019**
 
+## Development
+
+```sh
+npm install
+npm run build
+npm test
+```
+
+Vitest runs the Node regression tests and the original WASI browser integration suites in Chromium. `npm test` builds the C fixtures and runs both projects; `npm run test:node` runs only the Node project. Browser tests need WASI SDK 27, CMake, Ninja, Binaryen, and Chromium. Install Chromium with `npx playwright install chromium` before running locally.
+
 ## Features
 
 All example code below need to be bundled by ES module bundlers like `webpack` / `rollup`, or specify import map in browser native ES module runtime.

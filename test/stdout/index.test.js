@@ -1,4 +1,4 @@
-/// <reference path="../../dist/wasm-util.d.ts" />
+import { describe, expect, it, wasmUtil } from '../test-utils'
 
 describe('stdout', function () {
   it('stdout', async function () {
@@ -7,7 +7,7 @@ describe('stdout', function () {
     })
     const { instance } = await wasmUtil.load('/test/stdout/stdout.wasm', wasi.getImportObject())
 
-    assert(0 === wasi.start(instance))
+    expect(wasi.start(instance)).toBe(0)
   })
 
   it('stderr', async function () {
@@ -16,6 +16,6 @@ describe('stdout', function () {
     })
     const { instance } = await wasmUtil.load('/test/stdout/stderr.wasm', wasi.getImportObject())
 
-    assert(0 === wasi.start(instance))
+    expect(wasi.start(instance)).toBe(0)
   })
 })

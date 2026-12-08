@@ -1,15 +1,13 @@
-/// <reference path="../../dist/wasm-util.d.ts" />
+import { describe, expectThrow, it, wasmUtil } from '../test-utils'
 
 describe('assert', function () {
-  
-
   it('assert false', async function () {
     const wasi = new wasmUtil.WASI({
       returnOnExit: true
     })
     const { instance } = await wasmUtil.load('/test/assert/assert_false.wasm', wasi.getImportObject())
 
-    assertThrow(() => {
+    expectThrow(() => {
       wasi.start(instance)
     }, WebAssembly.RuntimeError, /unreachable/)
   })

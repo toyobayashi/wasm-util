@@ -1,4 +1,4 @@
-/// <reference path="../../dist/wasm-util.d.ts" />
+import { describe, expect, it, wasmUtil } from '../test-utils'
 
 describe('jspi', function () {
   it('sleep 200ms', async function () {
@@ -21,9 +21,8 @@ describe('jspi', function () {
     const promisifiedInstance = Object.create(WebAssembly.Instance.prototype)
     Object.defineProperty(promisifiedInstance, 'exports', { value: wasmUtil.wrapExports(instance.exports, ['_start']) })
     const p = wasi.start(promisifiedInstance)
-    console.log(p)
     const now = Date.now()
-    assert(0 === await p)
-    assert(Date.now() - now >= 200)
+    expect(await p).toBe(0)
+    expect(Date.now() - now).toBeGreaterThanOrEqual(200)
   })
 })
