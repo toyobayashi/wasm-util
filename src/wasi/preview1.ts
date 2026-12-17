@@ -439,6 +439,7 @@ export class WASI {
     defineImport('fd_filestat_get',
       function fd_filestat_get (fd: fd, buf: Pointer): WasiErrno {
         buf = Number(buf)
+        buf >>>= 0
         if (buf === 0) return WasiErrno.EINVAL
         const wasi = _wasi.get(this)!
         const fileDescriptor = wasi.fds.get(fd, WasiRights.FD_FILESTAT_GET, BigInt(0))
@@ -450,6 +451,7 @@ export class WASI {
       },
       async function fd_filestat_get (fd: fd, buf: Pointer): Promise<WasiErrno> {
         buf = Number(buf)
+        buf >>>= 0
         if (buf === 0) return WasiErrno.EINVAL
         const wasi = _wasi.get(this)!
         const fileDescriptor = wasi.fds.get(fd, WasiRights.FD_FILESTAT_GET, BigInt(0))
@@ -526,7 +528,11 @@ export class WASI {
     defineImport('fd_pread',
       function fd_pread (fd: fd, iovs: Pointer, iovslen: size, offset: filesize, size: Pointer<size>): WasiErrno {
         iovs = Number(iovs)
+        iovs >>>= 0
+        iovslen = Number(iovslen)
+        iovslen >>>= 0
         size = Number(size)
+        size >>>= 0
         if ((iovs === 0 && iovslen) || size === 0 || offset > INT64_MAX) {
           return WasiErrno.EINVAL
         }
@@ -543,7 +549,7 @@ export class WASI {
         let totalSize = 0
         const ioVecs = Array.from({ length: Number(iovslen) }, (_, i) => {
           const offset = (iovs as number) + (i * 8)
-          const buf = view.getInt32(offset, true)
+          const buf = view.getUint32(offset, true)
           const bufLen = view.getUint32(offset + 4, true)
           totalSize += bufLen
           return HEAPU8.subarray(buf, buf + bufLen)
@@ -568,7 +574,11 @@ export class WASI {
       },
       async function (fd: fd, iovs: Pointer, iovslen: size, offset: filesize, size: Pointer<size>): Promise<WasiErrno> {
         iovs = Number(iovs)
+        iovs >>>= 0
+        iovslen = Number(iovslen)
+        iovslen >>>= 0
         size = Number(size)
+        size >>>= 0
         if ((iovs === 0 && iovslen) || size === 0 || offset > INT64_MAX) {
           return WasiErrno.EINVAL
         }
@@ -585,7 +595,7 @@ export class WASI {
         let totalSize = 0
         const ioVecs = Array.from({ length: Number(iovslen) }, (_, i) => {
           const offset = (iovs as number) + (i * 8)
-          const buf = view.getInt32(offset, true)
+          const buf = view.getUint32(offset, true)
           const bufLen = view.getUint32(offset + 4, true)
           totalSize += bufLen
           return HEAPU8.subarray(buf, buf + bufLen)
@@ -607,7 +617,11 @@ export class WASI {
     defineImport('fd_pwrite',
       function fd_pwrite (fd: fd, iovs: Pointer, iovslen: size, offset: filesize, size: Pointer<size>): WasiErrno {
         iovs = Number(iovs)
+        iovs >>>= 0
+        iovslen = Number(iovslen)
+        iovslen >>>= 0
         size = Number(size)
+        size >>>= 0
         if ((iovs === 0 && iovslen) || size === 0 || offset > INT64_MAX) {
           return WasiErrno.EINVAL
         }
@@ -623,7 +637,7 @@ export class WASI {
 
         const buffer = concatBuffer(Array.from({ length: Number(iovslen) }, (_, i) => {
           const offset = (iovs as number) + (i * 8)
-          const buf = view.getInt32(offset, true)
+          const buf = view.getUint32(offset, true)
           const bufLen = view.getUint32(offset + 4, true)
           return HEAPU8.subarray(buf, buf + bufLen)
         }))
@@ -635,7 +649,11 @@ export class WASI {
       },
       async function fd_pwrite (fd: fd, iovs: Pointer, iovslen: size, offset: filesize, size: Pointer<size>): Promise<WasiErrno> {
         iovs = Number(iovs)
+        iovs >>>= 0
+        iovslen = Number(iovslen)
+        iovslen >>>= 0
         size = Number(size)
+        size >>>= 0
         if ((iovs === 0 && iovslen) || size === 0 || offset > INT64_MAX) {
           return WasiErrno.EINVAL
         }
@@ -651,7 +669,7 @@ export class WASI {
 
         const buffer = concatBuffer(Array.from({ length: Number(iovslen) }, (_, i) => {
           const offset = (iovs as number) + (i * 8)
-          const buf = view.getInt32(offset, true)
+          const buf = view.getUint32(offset, true)
           const bufLen = view.getUint32(offset + 4, true)
           return HEAPU8.subarray(buf, buf + bufLen)
         }))
@@ -666,7 +684,11 @@ export class WASI {
     defineImport('fd_read',
       function fd_read (fd: fd, iovs: Pointer, iovslen: size, size: Pointer<size>): WasiErrno {
         iovs = Number(iovs)
+        iovs >>>= 0
+        iovslen = Number(iovslen)
+        iovslen >>>= 0
         size = Number(size)
+        size >>>= 0
         if ((iovs === 0 && iovslen) || size === 0) {
           return WasiErrno.EINVAL
         }
@@ -683,7 +705,7 @@ export class WASI {
         let totalSize = 0
         const ioVecs = Array.from({ length: Number(iovslen) }, (_, i) => {
           const offset = (iovs as number) + (i * 8)
-          const buf = view.getInt32(offset, true)
+          const buf = view.getUint32(offset, true)
           const bufLen = view.getUint32(offset + 4, true)
           totalSize += bufLen
           return HEAPU8.subarray(buf, buf + bufLen)
@@ -717,7 +739,11 @@ export class WASI {
       },
       async function fd_read (fd: fd, iovs: Pointer, iovslen: size, size: Pointer<size>): Promise<WasiErrno> {
         iovs = Number(iovs)
+        iovs >>>= 0
+        iovslen = Number(iovslen)
+        iovslen >>>= 0
         size = Number(size)
+        size >>>= 0
         if ((iovs === 0 && iovslen) || size === 0) {
           return WasiErrno.EINVAL
         }
@@ -734,7 +760,7 @@ export class WASI {
         let totalSize = 0
         const ioVecs = Array.from({ length: Number(iovslen) }, (_, i) => {
           const offset = (iovs as number) + (i * 8)
-          const buf = view.getInt32(offset, true)
+          const buf = view.getUint32(offset, true)
           const bufLen = view.getUint32(offset + 4, true)
           totalSize += bufLen
           return HEAPU8.subarray(buf, buf + bufLen)
@@ -765,8 +791,11 @@ export class WASI {
     defineImport('fd_readdir',
       function fd_readdir (fd: fd, buf: Pointer, buf_len: size, cookie: bigint, bufused: Pointer): WasiErrno {
         buf = Number(buf)
+        buf >>>= 0
         buf_len = Number(buf_len)
+        buf_len >>>= 0
         bufused = Number(bufused)
+        bufused >>>= 0
 
         if (buf === 0 || bufused === 0) return WasiErrno.ESUCCESS
         const wasi = _wasi.get(this)!
@@ -826,8 +855,11 @@ export class WASI {
       },
       async function fd_readdir (fd: fd, buf: Pointer, buf_len: size, cookie: bigint, bufused: Pointer): Promise<WasiErrno> {
         buf = Number(buf)
+        buf >>>= 0
         buf_len = Number(buf_len)
+        buf_len >>>= 0
         bufused = Number(bufused)
+        bufused >>>= 0
 
         if (buf === 0 || bufused === 0) return WasiErrno.ESUCCESS
         const wasi = _wasi.get(this)!
@@ -922,7 +954,11 @@ export class WASI {
     defineImport('fd_write',
       function fd_write (fd: fd, iovs: Pointer, iovslen: size, size: Pointer<size>): WasiErrno {
         iovs = Number(iovs)
+        iovs >>>= 0
+        iovslen = Number(iovslen)
+        iovslen >>>= 0
         size = Number(size)
+        size >>>= 0
         if ((iovs === 0 && iovslen) || size === 0) {
           return WasiErrno.EINVAL
         }
@@ -938,7 +974,7 @@ export class WASI {
 
         const buffer = concatBuffer(Array.from({ length: Number(iovslen) }, (_, i) => {
           const offset = (iovs as number) + (i * 8)
-          const buf = view.getInt32(offset, true)
+          const buf = view.getUint32(offset, true)
           const bufLen = view.getUint32(offset + 4, true)
           return HEAPU8.subarray(buf, buf + bufLen)
         }))
@@ -956,7 +992,11 @@ export class WASI {
       },
       async function fd_write (fd: fd, iovs: Pointer, iovslen: size, size: Pointer<size>): Promise<WasiErrno> {
         iovs = Number(iovs)
+        iovs >>>= 0
+        iovslen = Number(iovslen)
+        iovslen >>>= 0
         size = Number(size)
+        size >>>= 0
         if ((iovs === 0 && iovslen) || size === 0) {
           return WasiErrno.EINVAL
         }
@@ -972,7 +1012,7 @@ export class WASI {
 
         const buffer = concatBuffer(Array.from({ length: Number(iovslen) }, (_, i) => {
           const offset = (iovs as number) + (i * 8)
-          const buf = view.getInt32(offset, true)
+          const buf = view.getUint32(offset, true)
           const bufLen = view.getUint32(offset + 4, true)
           return HEAPU8.subarray(buf, buf + bufLen)
         }))
@@ -993,7 +1033,9 @@ export class WASI {
     defineImport('path_create_directory',
       function path_create_directory (fd: fd, path: Pointer<u8>, path_len: size): WasiErrno {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         if (path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1010,7 +1052,9 @@ export class WASI {
       },
       async function path_create_directory (fd: fd, path: Pointer<u8>, path_len: size): Promise<WasiErrno> {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         if (path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1031,8 +1075,11 @@ export class WASI {
     defineImport('path_filestat_get',
       function path_filestat_get (fd: fd, flags: number, path: Pointer<u8>, path_len: size, filestat: Pointer): WasiErrno {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         filestat = Number(filestat)
+        filestat >>>= 0
         if (path === 0 || filestat === 0) {
           return WasiErrno.EINVAL
         }
@@ -1056,8 +1103,11 @@ export class WASI {
       },
       async function path_filestat_get (fd: fd, flags: number, path: Pointer<u8>, path_len: size, filestat: Pointer): Promise<WasiErrno> {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         filestat = Number(filestat)
+        filestat >>>= 0
         if (path === 0 || filestat === 0) {
           return WasiErrno.EINVAL
         }
@@ -1085,7 +1135,9 @@ export class WASI {
     defineImport('path_filestat_set_times',
       function path_filestat_set_times (fd: fd, flags: number, path: Pointer<u8>, path_len: size, atim: bigint, mtim: bigint, fst_flags: WasiFstFlag): WasiErrno {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         if (path === 0) return WasiErrno.EINVAL
 
         const { HEAPU8 } = getMemory(this, path + path_len)
@@ -1110,7 +1162,9 @@ export class WASI {
       },
       async function path_filestat_set_times (fd: fd, flags: number, path: Pointer<u8>, path_len: size, atim: bigint, mtim: bigint, fst_flags: WasiFstFlag): Promise<WasiErrno> {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         if (path === 0) return WasiErrno.EINVAL
 
         const { HEAPU8 } = getMemory(this, path + path_len)
@@ -1139,9 +1193,13 @@ export class WASI {
     defineImport('path_link',
       function path_link (old_fd: fd, old_flags: number, old_path: Pointer<u8>, old_path_len: size, new_fd: fd, new_path: Pointer<u8>, new_path_len: size): WasiErrno {
         old_path = Number(old_path)
+        old_path >>>= 0
         old_path_len = Number(old_path_len)
+        old_path_len >>>= 0
         new_path = Number(new_path)
+        new_path >>>= 0
         new_path_len = Number(new_path_len)
+        new_path_len >>>= 0
         if (old_path === 0 || new_path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1165,9 +1223,13 @@ export class WASI {
       },
       async function path_link (old_fd: fd, old_flags: number, old_path: Pointer<u8>, old_path_len: size, new_fd: fd, new_path: Pointer<u8>, new_path_len: size): Promise<WasiErrno> {
         old_path = Number(old_path)
+        old_path >>>= 0
         old_path_len = Number(old_path_len)
+        old_path_len >>>= 0
         new_path = Number(new_path)
+        new_path >>>= 0
         new_path_len = Number(new_path_len)
+        new_path_len >>>= 0
         if (old_path === 0 || new_path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1258,11 +1320,14 @@ export class WASI {
         fd: Pointer<fd>
       ): WasiErrno {
         path = Number(path)
+        path >>>= 0
         fd = Number(fd)
+        fd >>>= 0
         if (path === 0 || fd === 0) {
           return WasiErrno.EINVAL
         }
         path_len = Number(path_len)
+        path_len >>>= 0
         fs_rights_base = BigInt(fs_rights_base)
         fs_rights_inheriting = BigInt(fs_rights_inheriting)
 
@@ -1316,11 +1381,14 @@ export class WASI {
         fd: Pointer<fd>
       ): Promise<WasiErrno> {
         path = Number(path)
+        path >>>= 0
         fd = Number(fd)
+        fd >>>= 0
         if (path === 0 || fd === 0) {
           return WasiErrno.EINVAL
         }
         path_len = Number(path_len)
+        path_len >>>= 0
         fs_rights_base = BigInt(fs_rights_base)
         fs_rights_inheriting = BigInt(fs_rights_inheriting)
 
@@ -1362,10 +1430,15 @@ export class WASI {
     defineImport('path_readlink',
       function path_readlink (fd: fd, path: Pointer<u8>, path_len: size, buf: Pointer, buf_len: size, bufused: Pointer): WasiErrno {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         buf = Number(buf)
+        buf >>>= 0
         buf_len = Number(buf_len)
+        buf_len >>>= 0
         bufused = Number(bufused)
+        bufused >>>= 0
         if (path === 0 || buf === 0 || bufused === 0) {
           return WasiErrno.EINVAL
         }
@@ -1389,10 +1462,15 @@ export class WASI {
       },
       async function path_readlink (fd: fd, path: Pointer<u8>, path_len: size, buf: Pointer, buf_len: size, bufused: Pointer): Promise<WasiErrno> {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         buf = Number(buf)
+        buf >>>= 0
         buf_len = Number(buf_len)
+        buf_len >>>= 0
         bufused = Number(bufused)
+        bufused >>>= 0
         if (path === 0 || buf === 0 || bufused === 0) {
           return WasiErrno.EINVAL
         }
@@ -1420,7 +1498,9 @@ export class WASI {
     defineImport('path_remove_directory',
       function path_remove_directory (fd: fd, path: Pointer<u8>, path_len: size): WasiErrno {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         if (path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1438,7 +1518,9 @@ export class WASI {
       },
       async function path_remove_directory (fd: fd, path: Pointer<u8>, path_len: size): Promise<WasiErrno> {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         if (path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1460,9 +1542,13 @@ export class WASI {
     defineImport('path_rename',
       function path_rename (old_fd: fd, old_path: Pointer<u8>, old_path_len: size, new_fd: fd, new_path: Pointer<u8>, new_path_len: size): WasiErrno {
         old_path = Number(old_path)
+        old_path >>>= 0
         old_path_len = Number(old_path_len)
+        old_path_len >>>= 0
         new_path = Number(new_path)
+        new_path >>>= 0
         new_path_len = Number(new_path_len)
+        new_path_len >>>= 0
         if (old_path === 0 || new_path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1485,9 +1571,13 @@ export class WASI {
       },
       async function path_rename (old_fd: fd, old_path: Pointer<u8>, old_path_len: size, new_fd: fd, new_path: Pointer<u8>, new_path_len: size): Promise<WasiErrno> {
         old_path = Number(old_path)
+        old_path >>>= 0
         old_path_len = Number(old_path_len)
+        old_path_len >>>= 0
         new_path = Number(new_path)
+        new_path >>>= 0
         new_path_len = Number(new_path_len)
+        new_path_len >>>= 0
         if (old_path === 0 || new_path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1513,9 +1603,13 @@ export class WASI {
     defineImport('path_symlink',
       function path_symlink (old_path: Pointer<u8>, old_path_len: size, fd: fd, new_path: Pointer<u8>, new_path_len: size): WasiErrno {
         old_path = Number(old_path)
+        old_path >>>= 0
         old_path_len = Number(old_path_len)
+        old_path_len >>>= 0
         new_path = Number(new_path)
+        new_path >>>= 0
         new_path_len = Number(new_path_len)
+        new_path_len >>>= 0
         if (old_path === 0 || new_path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1537,9 +1631,13 @@ export class WASI {
       },
       async function path_symlink (old_path: Pointer<u8>, old_path_len: size, fd: fd, new_path: Pointer<u8>, new_path_len: size): Promise<WasiErrno> {
         old_path = Number(old_path)
+        old_path >>>= 0
         old_path_len = Number(old_path_len)
+        old_path_len >>>= 0
         new_path = Number(new_path)
+        new_path >>>= 0
         new_path_len = Number(new_path_len)
+        new_path_len >>>= 0
         if (old_path === 0 || new_path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1562,7 +1660,9 @@ export class WASI {
     defineImport('path_unlink_file',
       function path_unlink_file (fd: fd, path: Pointer<u8>, path_len: size): WasiErrno {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         if (path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1580,7 +1680,9 @@ export class WASI {
       },
       async function path_unlink_file (fd: fd, path: Pointer<u8>, path_len: size): Promise<WasiErrno> {
         path = Number(path)
+        path >>>= 0
         path_len = Number(path_len)
+        path_len >>>= 0
         if (path === 0) {
           return WasiErrno.EINVAL
         }
@@ -1611,7 +1713,9 @@ export class WASI {
 
   args_get = syscallWrap(this, 'args_get', function (argv: Pointer<Pointer<u8>>, argv_buf: Pointer<u8>): WasiErrno {
     argv = Number(argv)
+    argv >>>= 0
     argv_buf = Number(argv_buf)
+    argv_buf >>>= 0
     if (argv === 0 || argv_buf === 0) {
       return WasiErrno.EINVAL
     }
@@ -1635,7 +1739,9 @@ export class WASI {
 
   args_sizes_get = syscallWrap(this, 'args_sizes_get', function (argc: Pointer<size>, argv_buf_size: Pointer<size>): WasiErrno {
     argc = Number(argc)
+    argc >>>= 0
     argv_buf_size = Number(argv_buf_size)
+    argv_buf_size >>>= 0
     if (argc === 0 || argv_buf_size === 0) {
       return WasiErrno.EINVAL
     }
@@ -1649,7 +1755,9 @@ export class WASI {
 
   environ_get = syscallWrap(this, 'environ_get', function (environ: Pointer<Pointer<u8>>, environ_buf: Pointer<u8>): WasiErrno {
     environ = Number(environ)
+    environ >>>= 0
     environ_buf = Number(environ_buf)
+    environ_buf >>>= 0
     if (environ === 0 || environ_buf === 0) {
       return WasiErrno.EINVAL
     }
@@ -1672,7 +1780,9 @@ export class WASI {
 
   environ_sizes_get = syscallWrap(this, 'environ_sizes_get', function (len: Pointer<size>, buflen: Pointer<size>): WasiErrno {
     len = Number(len)
+    len >>>= 0
     buflen = Number(buflen)
+    buflen >>>= 0
     if (len === 0 || buflen === 0) {
       return WasiErrno.EINVAL
     }
@@ -1685,6 +1795,7 @@ export class WASI {
 
   clock_res_get = syscallWrap(this, 'clock_res_get', function (id: WasiClockid, resolution: Pointer<u64>): WasiErrno {
     resolution = Number(resolution)
+    resolution >>>= 0
     if (resolution === 0) {
       return WasiErrno.EINVAL
     }
@@ -1705,6 +1816,7 @@ export class WASI {
 
   clock_time_get = syscallWrap(this, 'clock_time_get', function (id: WasiClockid, _percision: u64, time: Pointer<u64>): WasiErrno {
     time = Number(time)
+    time >>>= 0
     if (time === 0) {
       return WasiErrno.EINVAL
     }
@@ -1736,6 +1848,7 @@ export class WASI {
 
   fd_fdstat_get = syscallWrap(this, 'fd_fdstat_get', function (fd: fd, fdstat: Pointer): WasiErrno {
     fdstat = Number(fdstat)
+    fdstat >>>= 0
     if (fdstat === 0) {
       return WasiErrno.EINVAL
     }
@@ -1772,6 +1885,7 @@ export class WASI {
 
   fd_prestat_get = syscallWrap(this, 'fd_prestat_get', function (this: WASI, fd: fd, prestat: Pointer): WasiErrno {
     prestat = Number(prestat)
+    prestat >>>= 0
     if (prestat === 0) {
       return WasiErrno.EINVAL
     }
@@ -1794,7 +1908,9 @@ export class WASI {
 
   fd_prestat_dir_name = syscallWrap(this, 'fd_prestat_dir_name', function (fd: fd, path: Pointer<u8>, path_len: size): WasiErrno {
     path = Number(path)
+    path >>>= 0
     path_len = Number(path_len)
+    path_len >>>= 0
     if (path === 0) {
       return WasiErrno.EINVAL
     }
@@ -1812,6 +1928,7 @@ export class WASI {
 
   fd_seek = syscallWrap(this, 'fd_seek', function (fd: fd, offset: filedelta, whence: WasiWhence, newOffset: Pointer<filesize>): WasiErrno {
     newOffset = Number(newOffset)
+    newOffset >>>= 0
     if (newOffset === 0) {
       return WasiErrno.EINVAL
     }
@@ -1825,6 +1942,9 @@ export class WASI {
   })
 
   fd_tell = syscallWrap(this, 'fd_tell', function (fd: fd, offset: Pointer): WasiErrno {
+    offset = Number(offset)
+    offset >>>= 0
+
     const wasi = _wasi.get(this)!
     const fileDescriptor = wasi.fds.get(fd, WasiRights.FD_TELL, BigInt(0))
     const pos = BigInt(fileDescriptor.pos)
@@ -1835,9 +1955,13 @@ export class WASI {
 
   poll_oneoff = syscallWrap(this, 'poll_oneoff', function (in_ptr: Pointer, out_ptr: Pointer, nsubscriptions: size, nevents: Pointer): WasiErrno {
     in_ptr = Number(in_ptr)
+    in_ptr >>>= 0
     out_ptr = Number(out_ptr)
-    nevents = Number(nevents)
+    out_ptr >>>= 0
     nsubscriptions = Number(nsubscriptions)
+    nsubscriptions >>>= 0
+    nevents = Number(nevents)
+    nevents >>>= 0
     nsubscriptions = nsubscriptions >>> 0
 
     if (in_ptr === 0 || out_ptr === 0 || nsubscriptions === 0 || nevents === 0) {
@@ -1969,10 +2093,12 @@ export class WASI {
   random_get = typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function'
     ? syscallWrap(this, 'random_get', function (buf: Pointer<u8>, buf_len: size): WasiErrno {
       buf = Number(buf)
+      buf >>>= 0
       if (buf === 0) {
         return WasiErrno.EINVAL
       }
       buf_len = Number(buf_len)
+      buf_len >>>= 0
 
       const { HEAPU8, view } = getMemory(this, buf + buf_len)
       if ((typeof SharedArrayBuffer === 'function' && HEAPU8.buffer instanceof SharedArrayBuffer) ||
@@ -1996,10 +2122,12 @@ export class WASI {
     })
     : syscallWrap(this, 'random_get', function (buf: Pointer<u8>, buf_len: size): WasiErrno {
       buf = Number(buf)
+      buf >>>= 0
       if (buf === 0) {
         return WasiErrno.EINVAL
       }
       buf_len = Number(buf_len)
+      buf_len >>>= 0
 
       const { view } = getMemory(this, buf + buf_len)
       for (let i = buf; i < buf + buf_len; ++i) {
