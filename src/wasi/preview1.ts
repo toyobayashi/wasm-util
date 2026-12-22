@@ -807,7 +807,7 @@ export class WASI {
         for (let i = Number(cookie); i < entries.length; i++) {
           const nameData = encoder.encode(entries[i].name)
 
-          const entryInfo = fs.statSync(
+          const entryInfo = fs.lstatSync(
             resolve(fileDescriptor.realPath, entries[i].name),
             { bigint: true }
           )
@@ -871,7 +871,7 @@ export class WASI {
         for (let i = Number(cookie); i < entries.length; i++) {
           const nameData = encoder.encode(entries[i].name)
 
-          const entryInfo = await fs.promises.stat(
+          const entryInfo = await fs.promises.lstat(
             resolve(fileDescriptor.realPath, entries[i].name),
             { bigint: true }
           )
